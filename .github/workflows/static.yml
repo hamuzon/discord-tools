@@ -40,7 +40,7 @@ jobs:
         run: |
           sudo chown -R $USER:$USER ./_site
           # 全てのHTMLファイルの<head>直後に挿入
-          cd ./_site && find . -maxdepth 1 -name "*.html" -not -name "google*.html" -exec sed -i '/<head>/a \  <script>if(window.location.hostname.endsWith(".")){window.location.replace(window.location.href.replace(window.location.hostname,window.location.hostname.slice(0,-1)));}</script>' {} +
+          cd ./_site && find . -type f -name "*.html" -not -name "google*.html" -exec sed -i '/<head>/a \  <script>if(window.location.hostname.endsWith(".")){window.location.replace(window.location.href.replace(window.location.hostname,window.location.hostname.slice(0,-1)));}</script>' {} +
       - name: Inject Google Analytics
         run: |
           # 全てのHTMLファイルの<head>直後にGoogle Analyticsを挿入
