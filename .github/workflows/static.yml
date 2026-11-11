@@ -44,7 +44,7 @@ jobs:
       - name: Inject Google Analytics
         run: |
           # 全てのHTMLファイルの<head>直後にGoogle Analyticsを挿入
-          cd ./_site && find . -maxdepth 1 -type f -name "*.html" ! -name "google*.html" -exec sh -c '
+          cd ./_site && find . -type f -name "*.html" ! -name "google*.html" -exec sh -c '
             for file do
               if grep -q "G-F8HVYVW05H" "$file"; then
                 echo "Google Analytics already exists: $file"
