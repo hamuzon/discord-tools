@@ -288,7 +288,7 @@ function generateDiscordTimestamps(ts) {
     const entries = [
         {
             tag: `<t:${secondsInt}:d>`,
-            preview: `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())}`
+            preview: `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())} (${'日月火水木金土'[date.getDay()]})`
         },
         {
             tag: `<t:${secondsInt}:D>`,
