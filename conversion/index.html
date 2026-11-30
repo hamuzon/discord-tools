@@ -228,8 +228,8 @@ function convert() {
         
         // JST
         const jst = new Date(Number(tsMs) + 9 * 3600 * 1000);
-        const jstStr = `${jst.getFullYear()}/${pad2(jst.getMonth() + 1)}/${pad2(jst.getDate())} ` + 
-                       `${pad2(jst.getHours())}:${pad2(jst.getMinutes())}:${pad2(jst.getSeconds())}.${pad3(jst.getMilliseconds())}`;
+        const jstStr = `${jst.getUTCFullYear()}/${pad2(jst.getUTCMonth() + 1)}/${pad2(jst.getUTCDate())} ` +
+                       `${pad2(jst.getUTCHours())}:${pad2(jst.getUTCMinutes())}:${pad2(jst.getUTCSeconds())}.${pad3(jst.getUTCMilliseconds())}`;
 
         // UTC
         const utc = date.toISOString().replace('T', ' ').replace('Z', '');
